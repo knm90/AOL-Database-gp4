@@ -1,0 +1,11 @@
+# contain the real database password (use the .example files instead)
+setup/kodes_dev.cnf
+setup/create_dev_user.sql
+
+# 88 MB source data with customer IDs
+dataset/*.csv
+
+# generated
+__pycache__/
+*.mwb.bak
+wb_log.txt

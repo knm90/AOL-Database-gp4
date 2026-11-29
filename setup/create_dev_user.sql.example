@@ -1,0 +1,9 @@
+-- Run ONCE in MySQL Workbench while connected as root.
+-- Creates the local login that the project scripts and tests use (password also stored in setup/kodes_dev.cnf).
+CREATE USER IF NOT EXISTS 'kodes_dev'@'localhost' IDENTIFIED BY 'CHANGE_ME';
+CREATE USER IF NOT EXISTS 'kodes_dev'@'127.0.0.1' IDENTIFIED BY 'CHANGE_ME';
+GRANT ALL PRIVILEGES ON kodes_retail.* TO 'kodes_dev'@'localhost', 'kodes_dev'@'127.0.0.1';
+-- FILE lets LOAD DATA INFILE read the clean CSVs from the server's Uploads folder.
+GRANT FILE ON *.* TO 'kodes_dev'@'localhost', 'kodes_dev'@'127.0.0.1';
+-- Binary logging is on by default in MySQL 8; without this, a non-SUPER user cannot create the Phase 4 trigger.
+SET PERSIST log_bin_trust_function_creators = 1;

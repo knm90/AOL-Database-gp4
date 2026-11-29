@@ -1,0 +1,7 @@
+# Local dev login for the KoDes MySQL 8 server (used by the mysql client: --defaults-extra-file).
+# Test credential for this project only.
+[client]
+user=kodes_dev
+password=CHANGE_ME
+host=127.0.0.1
+port=3306
